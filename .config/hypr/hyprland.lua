@@ -222,6 +222,7 @@ end)
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.global("quickshell:wifi-toggle"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.global("quickshell:audio-toggle"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.global("quickshell:bluetooth-toggle"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.global("quickshell:display-toggle"))
 
 -- Screenshot
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grimblast --freeze save area - | satty --output-filename /tmp/screenshot.png --initial-tool brush --copy-command wl-copy --save-after-copy --early-exit --filename -"))

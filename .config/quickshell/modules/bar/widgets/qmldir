@@ -8,3 +8,4 @@ AudioWidget 1.0 AudioWidget.qml
 SystemWidget 1.0 SystemWidget.qml
 StatsWidget 1.0 StatsWidget.qml
 BluetoothWidget 1.0 BluetoothWidget.qml
+DisplayWidget 1.0 DisplayWidget.qml

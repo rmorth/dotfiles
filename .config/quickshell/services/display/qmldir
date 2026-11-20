@@ -1,0 +1,2 @@
+module qs.services.display
+singleton DisplayState 1.0 DisplayState.qml
