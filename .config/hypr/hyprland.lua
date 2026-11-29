@@ -16,6 +16,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("quickshell")
     hl.exec_cmd("wl-paste -p -t text --watch wl-copy")
+    hl.exec_cmd("env DESKTOPINTEGRATION=1 /home/rmorth/AppImages/obsidian.appimage --no-sandbox")
 end)
 
 hl.config({
@@ -34,7 +35,7 @@ hl.config({
         sensitivity  = 0.0,
         accel_profile = "flat",
         kb_layout    = "eu",
-        kb_options   = "grp:alt_shift_toggle",
+        kb_options   = "caps:escape",
         repeat_delay = 250,
         repeat_rate  = 40,
     },
@@ -47,6 +48,19 @@ hl.config({
         allow_workspace_cycles = true,
     },
 })
+
+-- Force caps:escape on all keyboard devices (including mouse pseudo-keyboards)
+local capsDevices = {
+    "logitech-usb-receiver",
+    "razer-razer-deathadder-v3-pro-keyboard",
+    "cx-2.4g-wireless-receiver",
+    "cx-2.4g-wireless-receiver-keyboard",
+    "by-tech-air75",
+    "by-tech-air75-2",
+}
+for _, dev in ipairs(capsDevices) do
+    hl.device({ name = dev, kb_options = "caps:escape" })
+end
 
 if hy3_available then
     hl.config({
@@ -103,13 +117,19 @@ if hy3_available then
     })
 end
 
-hl.monitor({
-    output   = "DP-1",
-    mode     = "3840x2160@240",
-    position = "0x0",
-    scale    = 1,
-    bitdepth = 10,
-})
+local hostname = io.popen("hostname"):read("*l") or ""
+
+if hostname == "mahdi" then
+    hl.monitor({
+        output   = "DP-2",
+        mode     = "3840x2160@240",
+        position = "0x0",
+        scale    = 1,
+        bitdepth = 10,
+    })
+else
+    dofile(os.getenv("HOME") .. "/.config/hypr/laptop.lua")
+end
 
 
 --------------------
