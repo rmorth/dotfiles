@@ -3,9 +3,19 @@ set -euo pipefail
 
 # Bootstrap script for dotfiles + desktop environment
 # Assumes a fresh Arch-based install (CachyOS, EndeavourOS, etc.) with base + base-devel
+#
+# Install from anywhere:
+#   bash <(curl -fsSL https://raw.githubusercontent.com/rmorth/dotfiles/main/setup.sh)
+#
+# Or with HTTPS (no SSH key yet):
+#   DOTFILES_HTTPS=1 bash <(curl -fsSL https://raw.githubusercontent.com/rmorth/dotfiles/main/setup.sh)
 
-DOTFILES_REPO="git@github.com:rmorth/dotfiles.git"
 DOTFILES_DIR="$HOME/dotfiles"
+if [[ "${DOTFILES_HTTPS:-}" == "1" ]]; then
+    DOTFILES_REPO="https://github.com/rmorth/dotfiles.git"
+else
+    DOTFILES_REPO="git@github.com:rmorth/dotfiles.git"
+fi
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -111,18 +121,27 @@ ensure_paru() {
 # ---------------------------------------------------------------------------
 
 setup_dotfiles() {
+    if ! has_cmd git; then
+        info "Installing git..."
+        sudo pacman -S --needed --noconfirm git
+    fi
+
     if [[ -d "$DOTFILES_DIR" ]]; then
         info "Dotfiles repo already exists at $DOTFILES_DIR"
     else
         info "Cloning dotfiles bare repo..."
-        git clone --bare "$DOTFILES_REPO" "$DOTFILES_DIR"
+        if ! git clone --bare "$DOTFILES_REPO" "$DOTFILES_DIR" 2>/dev/null; then
+            err "Clone failed. If you don't have SSH keys set up, run with:"
+            err "  DOTFILES_HTTPS=1 bash <(curl -fsSL https://raw.githubusercontent.com/rmorth/dotfiles/main/setup.sh)"
+            exit 1
+        fi
     fi
 
     local config="git --git-dir=$DOTFILES_DIR --work-tree=$HOME"
 
     info "Checking out dotfiles..."
     if ! $config checkout 2>/dev/null; then
-        warn "Checkout failed — backing up conflicting files..."
+        warn "Checkout failed — backing up conflicting files to ~/.dotfiles-backup/"
         mkdir -p "$HOME/.dotfiles-backup"
         $config checkout 2>&1 \
             | grep -E "^\s+" \
@@ -135,6 +154,12 @@ setup_dotfiles() {
     fi
 
     $config config status.showUntrackedFiles no
+
+    # Set up the 'config' alias for managing dotfiles
+    if ! grep -q "alias config=" "$HOME/.zshrc" 2>/dev/null; then
+        info "Adding 'config' alias (already in zsh/git.zsh)"
+    fi
+
     info "Dotfiles checked out"
 }
 
