@@ -2,8 +2,7 @@ export EDITOR='nvim'
 export VISUAL='nvim'
 export HISTCONTROL=ignoreboth:erasedups
 
-export MWYL_KDRIVE=$HOME/kdrive
-export MWYL_WORKSPACE=$HOME/workspace
+export WORKSPACE=$HOME/workspace
 
 export OMZ="$HOME/.oh-my-zsh/"
 

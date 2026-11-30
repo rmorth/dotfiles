@@ -1,14 +1,8 @@
-if [ -z $MWYL_WORKSPACE ]; then
-    echo "MWYL_WORKSPACE not set or empty, using default env variables"
-    export MWYL_SCRATCH_DIR=/tmp/scratches
-    export MWYL_BUILD_DIR=/tmp/builds
-else
-    export MWYL_SCRATCH_DIR=$MWYL_WORKSPACE/tmp/scratches
-    export MWYL_BUILD_DIR=$MWYL_WORKSPACE/tmp/builds
-fi
+export SCRATCH_DIR=${WORKSPACE:-$HOME}/tmp/scratches
+export BUILD_DIR=${WORKSPACE:-$HOME}/tmp/builds
 
-mkdir -p $MWYL_SCRATCH_DIR || echo "Failed to create $MWYL_SCRATCH_DIR"
-mkdir -p $MWYL_BUILD_DIR || echo "Failed to create $MWYL_BUILD_DIR"
+mkdir -p $SCRATCH_DIR || echo "Failed to create $SCRATCH_DIR"
+mkdir -p $BUILD_DIR || echo "Failed to create $BUILD_DIR"
 
 alias vzsh="$EDITOR ~/.zshrc"
 
@@ -26,7 +20,7 @@ alias df='df -h'
 
 # Alias to change to folders in the workspace
 ws() {
-    dir=$(fd -d 1 -t d . "$MWYL_WORKSPACE" | fzf)
+    dir=$(fd -d 1 -t d . "$WORKSPACE" | fzf)
     [[ -n $dir ]] && cd "$dir"
 }
 
@@ -37,12 +31,6 @@ ws_widget() {
 
 zle -N ws_widget
 bindkey '^w' ws_widget
-
-# list of all installed desktops - xsessions desktops
-alias xd="ls /usr/share/xsessions"
-
-# use xclip to clipboard target as default
-alias xclip='xclip -selection c'
 
 # Preview files using fzf
 alias see="fzf --preview 'bat --style=numbers --color=always --line-range :500 {}'"
@@ -134,6 +122,6 @@ rga-fzf() {
 }
 
 scratch() {
-    vim $MWYL_SCRATCH_DIR/$(basename $(msepoch))
+    vim $SCRATCH_DIR/$(basename $(msepoch))
 }
 
