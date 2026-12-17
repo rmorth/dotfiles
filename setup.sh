@@ -175,15 +175,15 @@ setup_dotfiles() {
 
 install_packages() {
     info "Installing core packages..."
-    sudo pacman -S --needed --noconfirm "${PACMAN_CORE[@]}"
+    sudo pacman -S --needed "${PACMAN_CORE[@]}"
 
     ensure_paru
 
     info "Installing AUR packages..."
-    paru -S --needed --noconfirm "${AUR_PACKAGES[@]}"
+    paru -S --needed "${AUR_PACKAGES[@]}"
 
     if ask "Install optional packages? (gaming, virtualization, freecad, etc.)"; then
-        sudo pacman -S --needed --noconfirm "${PACMAN_OPTIONAL[@]}"
+        sudo pacman -S --needed "${PACMAN_OPTIONAL[@]}"
     fi
 }
 
