@@ -26,7 +26,7 @@ NC='\033[0m'
 info()  { echo -e "${GREEN}[*]${NC} $1"; }
 warn()  { echo -e "${YELLOW}[!]${NC} $1"; }
 err()   { echo -e "${RED}[✗]${NC} $1"; }
-ask()   { echo -en "${BOLD}[?]${NC} $1 [y/N] "; read -r ans; [[ "$ans" =~ ^[Yy] ]]; }
+ask()   { echo -en "${BOLD}[?]${NC} $1 [y/N] "; read -r ans < /dev/tty; [[ "$ans" =~ ^[Yy] ]]; }
 
 # ---------------------------------------------------------------------------
 # Packages
@@ -175,15 +175,15 @@ setup_dotfiles() {
 
 install_packages() {
     info "Installing core packages..."
-    sudo pacman -S --needed "${PACMAN_CORE[@]}"
+    sudo pacman -S --needed "${PACMAN_CORE[@]}" < /dev/tty
 
     ensure_paru
 
     info "Installing AUR packages..."
-    paru -S --needed "${AUR_PACKAGES[@]}"
+    paru -S --needed "${AUR_PACKAGES[@]}" < /dev/tty
 
     if ask "Install optional packages? (gaming, virtualization, freecad, etc.)"; then
-        sudo pacman -S --needed "${PACMAN_OPTIONAL[@]}"
+        sudo pacman -S --needed "${PACMAN_OPTIONAL[@]}" < /dev/tty
     fi
 }
 
