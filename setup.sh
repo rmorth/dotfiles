@@ -45,7 +45,7 @@ PACMAN_CORE=(
     neovim
 
     # CLI
-    git git-delta ripgrep fzf fzf-tab zoxide btop plocate
+    git git-delta ripgrep fzf zoxide btop plocate
     bat eza fd
 
     # Fonts
@@ -69,6 +69,7 @@ PACMAN_CORE=(
 )
 
 AUR_PACKAGES=(
+    fzf-tab
     grimblast-git
     satty
     hyprlauncher
