@@ -257,7 +257,7 @@ setup_fonts() {
             -o "$tmpdir/redhat.tar.gz"
         tar xf "$tmpdir/redhat.tar.gz" -C "$tmpdir"
         mkdir -p "$font_dir/redhat"
-        cp "$tmpdir"/RedHatFont-master/fonts/static/otf/*.otf "$font_dir/redhat/"
+        find "$tmpdir/RedHatFont-master/fonts" -name '*.otf' -exec cp {} "$font_dir/redhat/" \;
         rm -rf "$tmpdir"
     fi
 
