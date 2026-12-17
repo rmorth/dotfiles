@@ -141,16 +141,21 @@ setup_dotfiles() {
 
     info "Checking out dotfiles..."
     if ! $config checkout 2>/dev/null; then
-        warn "Checkout failed — backing up conflicting files to ~/.dotfiles-backup/"
-        mkdir -p "$HOME/.dotfiles-backup"
-        $config checkout 2>&1 \
-            | grep -E "^\s+" \
-            | awk '{print $1}' \
-            | while read -r f; do
-                mkdir -p "$HOME/.dotfiles-backup/$(dirname "$f")"
-                mv "$HOME/$f" "$HOME/.dotfiles-backup/$f"
-            done
-        $config checkout
+        warn "Checkout conflicts — these local files would be overwritten:"
+        local conflicts
+        conflicts=$($config checkout 2>&1 | grep -E "^\s+" | awk '{print $1}')
+        echo ""
+        for f in $conflicts; do
+            echo -e "  ${YELLOW}$f${NC}"
+            $config diff HEAD -- "$f" 2>/dev/null | head -20
+            echo ""
+        done
+        if ask "Overwrite these files with your dotfiles?"; then
+            $config checkout -f
+        else
+            err "Checkout aborted. Move or delete the conflicting files and re-run."
+            exit 1
+        fi
     fi
 
     $config config status.showUntrackedFiles no
