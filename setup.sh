@@ -39,7 +39,7 @@ PACMAN_CORE=(
     quickshell fuzzel dunst wl-clipboard brightnessctl playerctl
 
     # Terminal & shell
-    alacritty zsh tmux
+    alacritty zsh tmux ruby
 
     # Editor
     neovim
